@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mừng Thôi Nôi Bé Uyên Linh (Min) — 05/12/2026</title>
+  <meta
+    name="description"
+    content="Thiệp mời mừng thôi nôi bé Uyên Linh (tên ở nhà: Min) vào lúc 16h30 Thứ Bảy ngày 05/12/2026 (nhằm ngày 27/10 năm Bính Ngọ)."
+  />
+  <meta property="og:title" content="Mừng Thôi Nôi Bé Uyên Linh (Min) 🎂" />
+  <meta
+    property="og:description"
+    content="Trân trọng kính mời ông bà, cô chú và bạn bè đến chung vui tiệc thôi nôi bé Min lúc 16h30, Thứ Bảy 05/12/2026 (27/10 ÂL năm Bính Ngọ)."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/photos/HAT_9989.jpg" />
+
+  <!-- Cute inline SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF5EB'/%3E%3Cpath d='M16 34h32v14a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V34z' fill='%23F4A5AE'/%3E%3Cpath d='M16 34c4 4 8 4 12 0 4 4 8 4 12 0 4 4 8 4 8 0v-5a4 4 0 0 0-4-4H20a4 4 0 0 0-4 4v5z' fill='%23FFFDF9'/%3E%3Crect x='30' y='15' width='4' height='10' rx='2' fill='%23E2A86B'/%3E%3Cpath d='M32 7c2.5 3 3 5.5 0 7.5-3-2-2.5-4.5 0-7.5z' fill='%23FF8FA3'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts supporting Vietnamese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top" data-party-time="16:30" data-party-end="20:00">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand js-scroll-top">
+        <span class="brand-badge" aria-hidden="true">🎂</span>
+        <span>Min Turns One</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Mở menu điều hướng"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Điều hướng chính">
+        <a href="#countdown" class="nav-link">Đếm Ngược</a>
+        <a href="#invitation" class="nav-link">Thiệp Mời</a>
+        <a href="#about" class="nav-link">Bé Min</a>
+        <a href="#gallery" class="nav-link">Album Ảnh</a>
+        <a href="#wishes" class="nav-link">Lời Chúc</a>
+        <button type="button" class="btn btn-confetti btn-sm js-confetti-btn">
+          Tung Hoa 🎉
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-decor" aria-hidden="true">
+        <svg class="float-shape shape-cloud-1" viewBox="0 0 120 64" fill="none">
+          <path d="M26 52h68a18 18 0 0 0 3-35.7A24 24 0 0 0 51 14a20 20 0 0 0-25 18 14 14 0 0 0 0 20z" fill="#FFFFFF" fill-opacity="0.75"/>
+        </svg>
+        <svg class="float-shape shape-cloud-2" viewBox="0 0 120 64" fill="none">
+          <path d="M26 52h68a18 18 0 0 0 3-35.7A24 24 0 0 0 51 14a20 20 0 0 0-25 18 14 14 0 0 0 0 20z" fill="#FFFFFF" fill-opacity="0.65"/>
+        </svg>
+        <span class="sparkle sparkle-1">✨</span>
+        <span class="sparkle sparkle-2">🌸</span>
+        <span class="sparkle sparkle-3">🎀</span>
+        <span class="sparkle sparkle-4">⭐</span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow-pill">
+            <span>🎀</span> Tiệc Thôi Nôi Công Chúa Nhỏ
+          </span>
+          <p class="hero-script">Happy 1st Birthday</p>
+          <h1 class="hero-title">
+            Mừng Thôi Nôi Bé <span class="highlight-name">Uyên Linh</span>
+            <span class="nickname-tag">(Min)</span>
+          </h1>
+          <p class="hero-subtitle">
+            Tròn một tuổi – Ngập tràn yêu thương &amp; tiếng cười. Gia đình nhỏ hân hoan đón chào ông bà, cô chú và các bạn đến chung vui cùng bé Min trong ngày đặc biệt đầu đời!
+          </p>
+
+          <div class="hero-pills" aria-label="Thông tin ngày giờ buổi tiệc">
+            <div class="info-pill">
+              <span class="pill-icon" aria-hidden="true">📅</span>
+              <span>Thứ Bảy, 05/12/2026</span>
+            </div>
+            <div class="info-pill info-pill--lunar">
+              <span class="pill-icon" aria-hidden="true">🌙</span>
+              <span>27/10 năm Bính Ngọ</span>
+            </div>
+            <div class="info-pill info-pill--time">
+              <span class="pill-icon" aria-hidden="true">🕟</span>
+              <span>Lúc 16:30</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#invitation" class="btn btn-primary">
+              Xem Thiệp Mời 💌
+            </a>
+            <a href="#wishes" class="btn btn-secondary">
+              Gửi Lời Chúc 🌸
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="arch-frame">
+            <img
+              src="assets/photos/HAT_9989.jpg"
+              alt="Bé Uyên Linh (Min) cười rạng rỡ trong chiếc đầm công chúa trắng"
+              width="1000"
+              height="1500"
+            />
+            <span class="badge-turns-one">Min 1 Tuổi 🎂</span>
+          </div>
+
+          <div class="mini-polaroid">
+            <img
+              src="assets/photos/HAT_9910.jpg"
+              alt="Bé Min ngồi thuyền hoa sen cực đáng yêu"
+              width="1500"
+              height="1000"
+            />
+            <p>Cô bé đầm sen 🪷</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="section countdown-section" id="countdown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Cùng Chờ Đợi Nhé</span>
+          <h2 class="section-title">Đếm Ngược Đến Ngày Vui Của Min</h2>
+          <p class="section-desc">
+            Chỉ còn một chút xíu nữa thôi là đến giờ thổi nến mừng bé Min tròn 1 tuổi rồi!
+          </p>
+        </div>
+
+        <div class="countdown-grid reveal" id="countdown-boxes" aria-live="polite">
+          <div class="countdown-card card-peach">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-label">Ngày</span>
+          </div>
+          <div class="countdown-card card-butter">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Giờ</span>
+          </div>
+          <div class="countdown-card card-sage">
+            <span class="countdown-num" id="cd-minutes">00</span>
+            <span class="countdown-label">Phút</span>
+          </div>
+          <div class="countdown-card card-blush">
+            <span class="countdown-num" id="cd-seconds">00</span>
+            <span class="countdown-label">Giây</span>
+          </div>
+        </div>
+
+        <div class="countdown-done-banner" id="countdown-done" hidden>
+          🎉 Hôm nay là ngày thôi nôi bé Uyên Linh (Min)! Chào mừng cả nhà đến chung vui lúc 16h30! 🎂
+        </div>
+      </div>
+    </section>
+
+    <!-- Invitation Section -->
+    <section class="section invitation-section" id="invitation">
+      <div class="container">
+        <div class="invitation-card reveal">
+          <div class="invitation-inner">
+            <div class="invitation-photo">
+              <div class="polaroid-large">
+                <img
+                  src="assets/photos/HAT_0038.jpg"
+                  alt="Bé Uyên Linh bên bảng tên Happy Birthday Uyen Linh 16/12/2025"
+                  width="1000"
+                  height="1500"
+                  loading="lazy"
+                />
+                <span class="polaroid-caption">Uyên Linh • Min Turns One</span>
+              </div>
+            </div>
+
+            <div class="invitation-details">
+              <span class="section-kicker">Thiệp Mời Thân Mật</span>
+              <h2 class="invitation-heading">Trân Trọng Kính Mời</h2>
+              <p class="invitation-intro">
+                Một năm đầu đời trôi qua thật nhanh với biết bao nụ cười, ánh mắt trong veo và những bước chập chững đầu tiên của bé. Gia đình trân trọng kính mời Quý Ông Bà, Cô Chú, Anh Chị và các bạn nhỏ đến chung vui bữa tiệc thôi nôi thân mật mừng bé:
+              </p>
+
+              <div class="baby-invite-name">
+                <span>Bé</span>
+                <strong>Uyên Linh</strong>
+                <em>(Tên ở nhà: Min)</em>
+              </div>
+
+              <ul class="invite-info-list">
+                <li>
+                  <span class="invite-icon" aria-hidden="true">🗓️</span>
+                  <div>
+                    <strong>Thời gian (Dương lịch)</strong>
+                    <span>16h30 — Thứ Bảy, ngày 05 tháng 12 năm 2026</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="invite-icon" aria-hidden="true">🏮</span>
+                  <div>
+                    <strong>Nhằm ngày (Âm lịch)</strong>
+                    <span>Ngày 27 tháng 10 năm Bính Ngọ</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="invite-icon" aria-hidden="true">📍</span>
+                  <div>
+                    <strong>Địa điểm tổ chức</strong>
+                    <span>Tại nhà nội gia đình bé Min</span>
+                    <a
+                      href="https://maps.app.goo.gl/2e5DtMiEHSDt7Dyp9"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="map-link"
+                    >
+                      Mở Google Maps chỉ đường ↗
+                    </a>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="invitation-actions">
+                <button type="button" class="btn btn-primary" id="save-calendar-btn">
+                  Lưu vào lịch (.ics) 📅
+                </button>
+                <a href="#wishes" class="btn btn-secondary">
+                  Gửi lời chúc cho Min 💌
+                </a>
+              </div>
+              <p class="calendar-note" id="calendar-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="invitation-map">
+            <div class="invitation-map-head">
+              <span>📍 Bản đồ chỉ đường đến tiệc thôi nôi bé Min</span>
+              <a
+                href="https://maps.app.goo.gl/2e5DtMiEHSDt7Dyp9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                Mở trên Google Maps 🗺️
+              </a>
+            </div>
+            <iframe
+              title="Bản đồ địa điểm tiệc thôi nôi bé Min"
+              src="https://maps.google.com/maps?q=15.441676,108.597923&z=16&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Baby Milestones Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <div class="cake-frame">
+            <img
+              src="assets/photos/HAT_0143.jpg"
+              alt="Bé Min tò mò ngắm chiếc bánh kem sinh nhật 3 tầng"
+              width="1000"
+              height="1500"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-kicker">Nhật Ký Bé Yêu</span>
+          <h2 class="section-title">Bé Min Tròn 1 Tuổi Rồi Nè!</h2>
+          <p class="about-lead">
+            Từ ngày bé cất tiếng khóc chào đời đến hôm nay, mỗi ngày bên Min đều là một phép màu ngọt ngào. Cảm ơn con đã đến và làm bừng sáng thế giới của ba mẹ!
+          </p>
+
+          <div class="milestone-grid">
+            <div class="milestone-card">
+              <span class="milestone-emoji" aria-hidden="true">👑</span>
+              <h3>Tên Đầy Đủ</h3>
+              <p>Lê Uyên Linh</p>
+            </div>
+            <div class="milestone-card">
+              <span class="milestone-emoji" aria-hidden="true">🧸</span>
+              <h3>Tên Ở Nhà</h3>
+              <p>Min</p>
+            </div>
+            <div class="milestone-card">
+              <span class="milestone-emoji" aria-hidden="true">🌟</span>
+              <h3>Ngày Chào Đời</h3>
+              <p>16 / 12 / 2025</p>
+            </div>
+            <div class="milestone-card">
+              <span class="milestone-emoji" aria-hidden="true">🎂</span>
+              <h3>Cột Mốc Đầu Đời</h3>
+              <p>Tròn 1 tuổi đáng yêu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Khoảnh Khắc Đáng Nhớ</span>
+          <h2 class="section-title">Album Ảnh Thôi Nôi Bé Min</h2>
+          <p class="section-desc">
+            Nhấn vào từng bức ảnh để xem kích thước lớn hơn nhé cô chú ơi!
+          </p>
+        </div>
+
+        <div class="gallery-filters reveal" role="tablist" aria-label="Lọc album ảnh theo chủ đề">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            Tất cả (11)
+          </button>
+          <button type="button" class="filter-btn" data-filter="cream" role="tab" aria-selected="false">
+            Công Chúa Kem Bơ (4)
+          </button>
+          <button type="button" class="filter-btn" data-filter="lotus" role="tab" aria-selected="false">
+            Cô Bé Đầm Sen (7)
+          </button>
+        </div>
+
+        <div class="gallery-masonry" id="gallery-grid">
+          <figure class="photo-card reveal" data-category="cream">
+            <button type="button" class="photo-trigger" data-caption="Công chúa Min cười tươi rạng rỡ mừng tuổi mới">
+              <img src="assets/photos/HAT_9989.jpg" alt="Bé Min cười tươi trong bộ đầm công chúa trắng" width="1000" height="1500" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-cream">Kem Bơ</span>
+                <p>Nụ cười tỏa nắng của Min</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="lotus">
+            <button type="button" class="photo-trigger" data-caption="Cô bé Min chèo thuyền giữa đầm sen trắng tinh khôi">
+              <img src="assets/photos/HAT_9910.jpg" alt="Bé Min ngồi thuyền gỗ giữa đầm sen trắng" width="1500" height="1000" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-lotus">Đầm Sen</span>
+                <p>Thuyền nhỏ chở đầy niềm vui</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="cream">
+            <button type="button" class="photo-trigger" data-caption="Happy Birthday Uyên Linh — Dấu mốc 16/12/2025 đáng nhớ">
+              <img src="assets/photos/HAT_0038.jpg" alt="Bé Uyên Linh bên gấu bông và bảng tên Happy Birthday" width="1000" height="1500" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-cream">Kem Bơ</span>
+                <p>Bé Uyên Linh cùng bạn gấu bông</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="lotus">
+            <button type="button" class="photo-trigger" data-caption="Thuyền trưởng nhí Min cầm mái chèo thật oách">
+              <img src="assets/photos/HAT_9964.jpg" alt="Bé Min cầm mái chèo gỗ trên thuyền hoa sen" width="1500" height="1000" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-lotus">Đầm Sen</span>
+                <p>Thuyền trưởng Min nhổ neo thôi!</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="cream">
+            <button type="button" class="photo-trigger" data-caption="Ánh mắt long lanh và đôi má bánh bao của bé Min">
+              <img src="assets/photos/HAT_0040.jpg" alt="Cận cảnh bé Min cầm miếng cam đồ chơi cực xinh" width="1000" height="1500" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-cream">Kem Bơ</span>
+                <p>Mời cô chú ăn cam cùng Min nha</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="lotus">
+            <button type="button" class="photo-trigger" data-caption="Bé Min chỉ tay khám phá thế giới xung quanh">
+              <img src="assets/photos/HAT_9943.jpg" alt="Bé Min trong trang phục cổ yếm thủy thủ đáng yêu" width="1500" height="1000" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-lotus">Đầm Sen</span>
+                <p>Ơ kìa, bông sen đẹp quá nè!</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="cream">
+            <button type="button" class="photo-trigger" data-caption="Bé Min hào hứng bên chiếc bánh sinh nhật khổng lồ">
+              <img src="assets/photos/HAT_0143.jpg" alt="Bé Min đứng chơi bên chiếc bánh kem 3 tầng" width="1000" height="1500" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-cream">Kem Bơ</span>
+                <p>Tự tay thắp nến mừng sinh nhật</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="lotus">
+            <button type="button" class="photo-trigger" data-caption="Khoảnh khắc dịu dàng ngước nhìn đầy tò mò">
+              <img src="assets/photos/HAT_9939.jpg" alt="Bé Min nghiêng đầu nhìn sang bên đầy ngây thơ" width="1500" height="1000" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-lotus">Đầm Sen</span>
+                <p>Ánh mắt ngây thơ trong veo</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="lotus">
+            <button type="button" class="photo-trigger" data-caption="Nằm thuyền ngắm trăng và hoa sen nở rộ">
+              <img src="assets/photos/HAT_9918.jpg" alt="Bé Min ngồi nghiêng trong thuyền ngắm sen" width="1000" height="1500" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-lotus">Đầm Sen</span>
+                <p>Min dưới ánh trăng rằm dịu êm</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="lotus">
+            <button type="button" class="photo-trigger" data-caption="Cô bé má phính say sưa ngắm quả đỏ xinh xắn">
+              <img src="assets/photos/HAT_9925.jpg" alt="Bé Min ngồi trong thuyền giữa đầm sen ngắm món đồ chơi đỏ" width="1000" height="1500" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-lotus">Đầm Sen</span>
+                <p>Chăm chú khám phá điều mới lạ</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="lotus">
+            <button type="button" class="photo-trigger" data-caption="Cận cảnh nụ cười chúm chím của công chúa Min">
+              <img src="assets/photos/HAT_9952.jpg" alt="Chân dung cận cảnh bé Min cười khoe răng sữa" width="1000" height="1500" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-lotus">Đầm Sen</span>
+                <p>Khoe mấy chiếc răng sữa đầu tiên</p>
+              </figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishes / Guestbook Section -->
+    <section class="section wishes-section" id="wishes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Sổ Lưu Bút Yêu Thương</span>
+          <h2 class="section-title">Gửi Lời Chúc Mừng Bé Min</h2>
+          <p class="section-desc">
+            Hãy để lại những lời chúc ngọt ngào làm kỷ niệm đẹp cho bé Uyên Linh khi lớn lên nhé!
+          </p>
+        </div>
+
+        <div class="wishes-layout">
+          <form class="wish-form reveal" id="wish-form" novalidate>
+            <h3>Viết lời chúc cho Min ✍️</h3>
+
+            <div class="form-group">
+              <label for="wish-name">Tên của bạn</label>
+              <input
+                type="text"
+                id="wish-name"
+                name="name"
+                placeholder="Ví dụ: Cô Lan, Chú Minh..."
+                maxlength="60"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="wish-relation">Xưng hô / Mối quan hệ</label>
+              <select id="wish-relation" name="relation">
+                <option value="Ông Bà">Ông Bà</option>
+                <option value="Cô Chú / Bác">Cô Chú / Bác</option>
+                <option value="Anh Chị">Anh Chị</option>
+                <option value="Bạn Của Ba Mẹ" selected>Bạn Của Ba Mẹ</option>
+                <option value="Bạn Nhỏ">Bạn Nhỏ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Chọn sticker dễ thương</label>
+              <div class="sticker-picker" role="radiogroup" aria-label="Chọn sticker">
+                <button type="button" class="sticker-btn active" data-sticker="🎂" aria-pressed="true">🎂</button>
+                <button type="button" class="sticker-btn" data-sticker="🌸" aria-pressed="false">🌸</button>
+                <button type="button" class="sticker-btn" data-sticker="🧸" aria-pressed="false">🧸</button>
+                <button type="button" class="sticker-btn" data-sticker="🎀" aria-pressed="false">🎀</button>
+                <button type="button" class="sticker-btn" data-sticker="💖" aria-pressed="false">💖</button>
+                <button type="button" class="sticker-btn" data-sticker="🪷" aria-pressed="false">🪷</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="wish-message">Lời chúc dành cho bé Min</label>
+              <textarea
+                id="wish-message"
+                name="message"
+                rows="4"
+                placeholder="Chúc bé Min hay ăn chóng lớn, luôn khỏe mạnh và cười thật tươi..."
+                maxlength="300"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="wish-submit-btn">
+              Gửi Lời Chúc Yêu Thương 💌
+            </button>
+            <p class="form-status" id="wish-status" aria-live="polite"></p>
+          </form>
+
+          <div class="wishes-wall reveal">
+            <div class="wishes-wall-header">
+              <h3>Bảng Lời Chúc (<span id="wish-count">4</span>)</h3>
+            </div>
+            <div class="wishes-list" id="wishes-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-script">Cảm ơn cả nhà đã yêu thương bé Min</p>
+      <p class="footer-text">
+        Hẹn gặp Quý Ông Bà, Cô Chú và các bạn vào lúc <strong>16h30, Thứ Bảy ngày 05/12/2026</strong> (nhằm <strong>27/10 năm Bính Ngọ</strong>) nhé! 🎂🌸
+      </p>
+      <div class="footer-actions">
+        <a href="#top" class="btn btn-secondary btn-sm js-scroll-top">Lên đầu trang ↑</a>
+        <button type="button" class="btn btn-confetti btn-sm js-confetti-btn">Bắn pháo hoa 🎉</button>
+      </div>
+      <p class="footer-credit">Kỷ niệm Thôi Nôi Bé Uyên Linh (Min) • 2026</p>
+    </div>
+  </footer>
+
+  <!-- Floating Music & Back-to-top Buttons -->
+  <button
+    type="button"
+    class="floating-music-btn"
+    id="music-toggle-btn"
+    aria-label="Bật hoặc tắt nhạc Happy Birthday"
+    aria-pressed="false"
+    title="Nhạc Happy Birthday"
+  >🎵</button>
+  <button type="button" class="floating-top-btn js-scroll-top" id="floating-top-btn" aria-label="Lên đầu trang" hidden>↑</button>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng khung ảnh">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-meta">
+        <p id="lightbox-caption"></p>
+        <span id="lightbox-counter"></span>
+      </div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Ảnh tiếp theo">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
