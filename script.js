@@ -28,10 +28,11 @@
   }
 
   /* =========================================================
-     2. Pastel Confetti Canvas
+     2. Pastel Confetti & Fireworks Canvas
      ========================================================= */
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let particles = [];
   let animationFrameId = null;
 
@@ -50,6 +51,7 @@
 
     for (let i = 0; i < count; i += 1) {
       particles.push({
+        type: 'confetti',
         x: Math.random() * canvas.width,
         y: -15 - Math.random() * 120,
         size: 6 + Math.random() * 7,
@@ -68,13 +70,95 @@
     }
   }
 
+  function launchFireworkBurst(cx, cy, count = 42) {
+    if (!canvas || !ctx) return;
+    const colors = ['#FF758F', '#FFB703', '#FF8FA3', '#80ED99', '#FFD166', '#E57F84'];
+
+    for (let i = 0; i < count; i += 1) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+      const speed = 2.5 + Math.random() * 5.2;
+      particles.push({
+        type: 'spark',
+        x: cx,
+        y: cy,
+        prevX: cx,
+        prevY: cy,
+        size: 2.6 + Math.random() * 2.4,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.8,
+        drag: 0.97,
+        gravity: 0.08,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        opacity: 1,
+        decay: 0.013 + Math.random() * 0.01,
+      });
+    }
+
+    if (!animationFrameId) {
+      animateConfetti();
+    }
+  }
+
+  function launchFireworks() {
+    if (!canvas || !ctx) return;
+    const w = canvas.width || window.innerWidth;
+    const h = canvas.height || window.innerHeight;
+
+    if (prefersReducedMotion) {
+      launchFireworkBurst(w * 0.5, h * 0.28, 28);
+      return;
+    }
+
+    const spots = [
+      { x: w * 0.24, y: h * 0.28, delay: 0 },
+      { x: w * 0.74, y: h * 0.25, delay: 280 },
+      { x: w * 0.5, y: h * 0.2, delay: 580 },
+      { x: w * 0.36, y: h * 0.36, delay: 920 },
+    ];
+
+    spots.forEach((spot) => {
+      setTimeout(() => {
+        launchFireworkBurst(spot.x, spot.y, 44);
+      }, spot.delay);
+    });
+
+    launchConfetti(60);
+  }
+
   function animateConfetti() {
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    particles = particles.filter((p) => p.opacity > 0.02 && p.y < canvas.height + 30);
+    particles = particles.filter((p) => p.opacity > 0.02 && p.y < canvas.height + 40);
 
     particles.forEach((p) => {
+      if (p.type === 'spark') {
+        p.prevX = p.x;
+        p.prevY = p.y;
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.opacity -= p.decay;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.prevX, p.prevY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
       p.x += p.vx;
       p.y += p.vy;
       p.angle += p.spin;
@@ -107,13 +191,26 @@
   }
 
   document.querySelectorAll('.js-confetti-btn').forEach((btn) => {
-    btn.addEventListener('click', () => launchConfetti(90));
+    btn.addEventListener('click', () => launchFireworks());
   });
 
+  // Bắn pháo hoa ngay khi vừa vào trang
+  if (document.readyState === 'complete') {
+    setTimeout(launchFireworks, 250);
+  } else {
+    window.addEventListener('load', () => setTimeout(launchFireworks, 250), { once: true });
+  }
+
   /* =========================================================
-     3. Live Countdown to 2026-12-05T10:30:00+07:00
+     3. Live Countdown & Dynamic Party Time (10:30 / 16:30)
      ========================================================= */
-  const targetTime = new Date('2026-12-05T10:30:00+07:00').getTime();
+  const partyTime = (document.body?.dataset?.partyTime || '10:30').trim();
+  const partyEnd = (document.body?.dataset?.partyEnd || '14:00').trim();
+  const partyTimeLabel = partyTime.replace(':', 'h');
+  const partyStartCompact = `${partyTime.replace(':', '')}00`;
+  const partyEndCompact = `${partyEnd.replace(':', '')}00`;
+
+  const targetTime = new Date(`2026-12-05T${partyTime}:00+07:00`).getTime();
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
   const minutesEl = document.getElementById('cd-minutes');
@@ -167,29 +264,30 @@
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        'UID:min-thoi-noi-20261205@uyenlinh',
+        `UID:min-thoi-noi-20261205-${partyStartCompact}@uyenlinh`,
         'DTSTAMP:20261130T080000Z',
-        'DTSTART;TZID=Asia/Ho_Chi_Minh:20261205T103000',
-        'DTEND;TZID=Asia/Ho_Chi_Minh:20261205T140000',
+        `DTSTART;TZID=Asia/Ho_Chi_Minh:20261205T${partyStartCompact}`,
+        `DTEND;TZID=Asia/Ho_Chi_Minh:20261205T${partyEndCompact}`,
         'SUMMARY:Tiệc Thôi Nôi Bé Uyên Linh (Min)',
-        'DESCRIPTION:Mừng thôi nôi bé Uyên Linh (Min) - Thứ Bảy 05/12/2026 (nhằm 27/10 năm Bính Ngọ) vào lúc 10h30. Bản đồ: https://maps.app.goo.gl/2e5DtMiEHSDt7Dyp9',
+        `DESCRIPTION:Mừng thôi nôi bé Uyên Linh (Min) - Thứ Bảy 05/12/2026 (nhằm 27/10 năm Bính Ngọ) vào lúc ${partyTimeLabel}. Bản đồ: https://maps.app.goo.gl/2e5DtMiEHSDt7Dyp9`,
         'LOCATION:Tại tư gia gia đình bé Min (https://maps.app.goo.gl/2e5DtMiEHSDt7Dyp9)',
         'END:VEVENT',
         'END:VCALENDAR',
       ];
 
+      const filename = `Thoi-Noi-Be-Min-2026-${partyTimeLabel}.ics`;
       const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'Thoi-Noi-Be-Min-2026.ics';
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
 
       if (calendarFeedback) {
-        calendarFeedback.textContent = 'Đã tải tệp lịch hẹn "Thoi-Noi-Be-Min-2026.ics"!';
+        calendarFeedback.textContent = `Đã tải tệp lịch hẹn "${filename}"!`;
       }
       launchConfetti(45);
     });
@@ -329,7 +427,7 @@
       name: 'Chú Minh & Cô Hân',
       relation: 'Bạn Của Ba Mẹ',
       sticker: '🧸',
-      message: 'Hẹn gặp bé Min vào sáng Thứ Bảy 05/12 lúc 10h30 nhé! Chúc con sinh nhật đầu tiên thật rộn ràng tiếng cười.',
+      message: 'Hẹn gặp bé Min vào Thứ Bảy 05/12 nhé! Chúc con sinh nhật đầu tiên thật rộn ràng tiếng cười.',
     },
     {
       name: 'Bác Hai',
@@ -622,4 +720,218 @@
     window.addEventListener('scroll', toggleFloatingTop, { passive: true });
     toggleFloatingTop();
   }
+
+  /* =========================================================
+     8. Happy Birthday Music Box (Web Audio API)
+     ========================================================= */
+  const musicToggleBtn = document.getElementById('music-toggle-btn');
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+  let isMusicPlaying = false;
+  let userMuted = false;
+  let melodyTimer = null;
+  let activeNodes = [];
+
+  const NOTE_FREQ = {
+    C4: 261.63,
+    F4: 349.23,
+    G4: 392.0,
+    A4: 440.0,
+    B4: 493.88,
+    C5: 523.25,
+    D5: 587.33,
+    E5: 659.25,
+    F5: 698.46,
+    G5: 783.99,
+  };
+
+  // Giai điệu Happy Birthday To You (C major) kèm nốt bass nhẹ nhàng
+  const HAPPY_BIRTHDAY_MELODY = [
+    { note: 'G4', beats: 0.75, bass: 'C4' },
+    { note: 'G4', beats: 0.25 },
+    { note: 'A4', beats: 1 },
+    { note: 'G4', beats: 1 },
+    { note: 'C5', beats: 1 },
+    { note: 'B4', beats: 2, bass: 'G4' },
+
+    { note: 'G4', beats: 0.75, bass: 'G4' },
+    { note: 'G4', beats: 0.25 },
+    { note: 'A4', beats: 1 },
+    { note: 'G4', beats: 1 },
+    { note: 'D5', beats: 1 },
+    { note: 'C5', beats: 2, bass: 'C4' },
+
+    { note: 'G4', beats: 0.75, bass: 'C4' },
+    { note: 'G4', beats: 0.25 },
+    { note: 'G5', beats: 1 },
+    { note: 'E5', beats: 1 },
+    { note: 'C5', beats: 1 },
+    { note: 'B4', beats: 1 },
+    { note: 'A4', beats: 1.5, bass: 'F4' },
+
+    { note: 'F5', beats: 0.75, bass: 'F4' },
+    { note: 'F5', beats: 0.25 },
+    { note: 'E5', beats: 1 },
+    { note: 'C5', beats: 1 },
+    { note: 'D5', beats: 1, bass: 'G4' },
+    { note: 'C5', beats: 2.5, bass: 'C4' },
+  ];
+
+  function updateMusicButtonUI() {
+    if (!musicToggleBtn) return;
+    musicToggleBtn.classList.toggle('is-playing', isMusicPlaying);
+    musicToggleBtn.classList.toggle('is-muted', !isMusicPlaying);
+    musicToggleBtn.setAttribute('aria-pressed', String(isMusicPlaying));
+    musicToggleBtn.textContent = isMusicPlaying ? '🎵' : '🔇';
+    musicToggleBtn.title = isMusicPlaying
+      ? 'Đang phát nhạc Happy Birthday (bấm để tắt)'
+      : 'Đã tắt nhạc (bấm để mở Happy Birthday)';
+  }
+
+  function clearScheduledAudio() {
+    if (melodyTimer) {
+      clearTimeout(melodyTimer);
+      melodyTimer = null;
+    }
+    activeNodes.forEach((node) => {
+      try {
+        node.stop();
+      } catch {
+        // Ignore already stopped oscillators
+      }
+      try {
+        node.disconnect();
+      } catch {
+        // Ignore disconnect errors
+      }
+    });
+    activeNodes = [];
+  }
+
+  function playMusicBoxNote(freq, startTime, durationSec, volume = 0.14) {
+    if (!audioCtx || !freq) return;
+
+    const oscMain = audioCtx.createOscillator();
+    const oscBell = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    oscMain.type = 'triangle';
+    oscMain.frequency.setValueAtTime(freq, startTime);
+
+    oscBell.type = 'sine';
+    oscBell.frequency.setValueAtTime(freq * 2, startTime);
+
+    const bellGain = audioCtx.createGain();
+    bellGain.gain.setValueAtTime(0.22, startTime);
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+    oscMain.connect(gain);
+    oscBell.connect(bellGain);
+    bellGain.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    oscMain.start(startTime);
+    oscBell.start(startTime);
+    oscMain.stop(startTime + durationSec + 0.03);
+    oscBell.stop(startTime + durationSec + 0.03);
+
+    activeNodes.push(oscMain, oscBell);
+  }
+
+  function scheduleMelodyLoop() {
+    if (!isMusicPlaying || !audioCtx) return;
+
+    const beatSec = 0.46;
+    let cursor = audioCtx.currentTime + 0.06;
+
+    HAPPY_BIRTHDAY_MELODY.forEach((step) => {
+      const dur = step.beats * beatSec;
+      playMusicBoxNote(NOTE_FREQ[step.note], cursor, Math.max(0.22, dur * 0.95), 0.13);
+      if (step.bass && NOTE_FREQ[step.bass]) {
+        playMusicBoxNote(NOTE_FREQ[step.bass], cursor, Math.max(0.35, dur * 1.15), 0.045);
+      }
+      cursor += dur;
+    });
+
+    const totalMs = (cursor - audioCtx.currentTime + 0.35) * 1000;
+    melodyTimer = setTimeout(() => {
+      activeNodes = [];
+      if (isMusicPlaying) {
+        scheduleMelodyLoop();
+      }
+    }, totalMs);
+  }
+
+  async function startMusic() {
+    if (!AudioCtx) return false;
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+    }
+    if (audioCtx.state === 'suspended') {
+      try {
+        await audioCtx.resume();
+      } catch {
+        return false;
+      }
+    }
+    if (audioCtx.state !== 'running') {
+      return false;
+    }
+    if (!isMusicPlaying) {
+      isMusicPlaying = true;
+      updateMusicButtonUI();
+      scheduleMelodyLoop();
+    }
+    return true;
+  }
+
+  function stopMusic() {
+    isMusicPlaying = false;
+    clearScheduledAudio();
+    updateMusicButtonUI();
+  }
+
+  function bindUnlockInteraction() {
+    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    const handleUnlock = async () => {
+      if (userMuted) {
+        unlockEvents.forEach((evt) => document.removeEventListener(evt, handleUnlock));
+        return;
+      }
+      const started = await startMusic();
+      if (started) {
+        unlockEvents.forEach((evt) => document.removeEventListener(evt, handleUnlock));
+      }
+    };
+    unlockEvents.forEach((evt) => {
+      document.addEventListener(evt, handleUnlock, { passive: true });
+    });
+  }
+
+  async function tryAutoplayMusic() {
+    updateMusicButtonUI();
+    if (!AudioCtx) return;
+    const started = await startMusic();
+    if (!started) {
+      bindUnlockInteraction();
+    }
+  }
+
+  if (musicToggleBtn) {
+    musicToggleBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (isMusicPlaying) {
+        userMuted = true;
+        stopMusic();
+      } else {
+        userMuted = false;
+        await startMusic();
+      }
+    });
+  }
+
+  tryAutoplayMusic();
 })();

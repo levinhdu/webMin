@@ -33,7 +33,7 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body id="top">
+<body id="top" data-party-time="10:30" data-party-end="14:00">
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
@@ -564,7 +564,15 @@
     </div>
   </footer>
 
-  <!-- Floating Back-to-top Button -->
+  <!-- Floating Music & Back-to-top Buttons -->
+  <button
+    type="button"
+    class="floating-music-btn"
+    id="music-toggle-btn"
+    aria-label="Bật hoặc tắt nhạc Happy Birthday"
+    aria-pressed="false"
+    title="Nhạc Happy Birthday"
+  >🎵</button>
   <button type="button" class="floating-top-btn js-scroll-top" id="floating-top-btn" aria-label="Lên đầu trang" hidden>↑</button>
 
   <!-- Lightbox Modal -->

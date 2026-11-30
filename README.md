@@ -6,11 +6,12 @@ Trang web tĩnh dễ thương mừng thôi nôi bé **Uyên Linh** (tên ở nh�
 - **Bé:** Uyên Linh (tên ở nhà: **Min**)
 - **Ngày dương lịch:** Thứ Bảy, ngày 05 tháng 12 năm 2026
 - **Ngày âm lịch:** Nhằm ngày 27 tháng 10 năm Bính Ngọ
-- **Thời gian:** 10h30
+- **Thời gian:** `10h30` (`index.html`) và `16h30` (`16h30.html`) — cả 2 link dùng chung sổ lời chúc Excel Online
 - **Địa điểm:** Đã gắn sẵn bản đồ & link Google Maps (`https://maps.app.goo.gl/2e5DtMiEHSDt7Dyp9`, tọa độ `15.441676, 108.597923`)
 
 ## Cấu Trúc Thư Mục
-- `index.html` — Trang chính gồm thiệp mời, bản đồ chỉ đường, đồng hồ đếm ngược, album ảnh, lưu lịch `.ics` và sổ lời chúc
+- `index.html` — Trang mời tiệc lúc **10h30** (gồm thiệp mời, bản đồ chỉ đường, đồng hồ đếm ngược, album ảnh, lưu lịch `.ics` và sổ lời chúc)
+- `16h30.html` — Trang mời tiệc lúc **16h30** (dùng chung toàn bộ ảnh, giao diện và sổ lời chúc Excel Online với `index.html`)
 - `styles.css` — Giao diện pastel ấm áp, hỗ trợ responsive trên điện thoại & máy tính
 - `script.js` — Đếm ngược, bộ lọc & lightbox album ảnh, tải lịch `.ics`, đồng bộ lời chúc Excel Online (Google Sheets), xuất `.csv` và hiệu ứng pháo hoa
 - `google-apps-script.gs` — Mã nguồn Google Apps Script để nhận và lưu lời chúc trực tiếp vào Google Sheets (Excel Online)
@@ -34,17 +35,19 @@ Trang web tĩnh dễ thương mừng thôi nôi bé **Uyên Linh** (tên ở nh�
 
 ## Hướng Dẫn Deploy Lên GitHub Pages
 1. Tạo một repository mới trên GitHub (ví dụ: `thoi-noi-be-min`).
-2. Đẩy toàn bộ các file (`index.html`, `styles.css`, `script.js`, `.nojekyll`, `README.md`, và thư mục `assets/`) lên nhánh `main`:
+2. Đẩy toàn bộ các file (`index.html`, `16h30.html`, `styles.css`, `script.js`, `.nojekyll`, `README.md`, `google-apps-script.gs` và thư mục `assets/`) lên nhánh `main`:
    ```bash
    git init
-   git add index.html styles.css script.js .nojekyll README.md assets
+   git add index.html 16h30.html styles.css script.js .nojekyll README.md google-apps-script.gs assets
    git commit -m "Thiệp mời thôi nôi bé Uyên Linh (Min)"
    git branch -M main
    git remote add origin https://github.com/<ten-tai-khoan>/<ten-repo>.git
    git push -u origin main
    ```
    *(Lưu ý: không cần push các file ảnh gốc `HAT_*.JPG` nặng ngoài thư mục gốc vì trang web sử dụng ảnh đã tối ưu trong `assets/photos/`).*
-3. Trên GitHub, vào **Settings → Pages**.
+3. Trên GitHub, vào **Settings → Pages** (lưu ý repo cần để chế độ **Public** nếu dùng GitHub Free).
 4. Ở mục **Build and deployment → Source**, chọn **Deploy from a branch**.
 5. Chọn nhánh **`main`** và thư mục **`/ (root)`**, sau đó nhấn **Save**.
-6. Đợi khoảng 1–2 phút, GitHub Pages sẽ cấp đường dẫn công khai dạng `https://<ten-tai-khoan>.github.io/<ten-repo>/` để gửi cho ông bà, cô chú và bạn bè!
+6. Đợi khoảng 1–2 phút, bạn sẽ có **2 link dùng chung sổ lời chúc** để gửi cho 2 khung giờ khách mời:
+   - **Tiệc 10h30:** `https://<ten-tai-khoan>.github.io/<ten-repo>/`
+   - **Tiệc 16h30:** `https://<ten-tai-khoan>.github.io/<ten-repo>/16h30.html`

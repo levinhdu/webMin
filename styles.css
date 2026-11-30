@@ -237,6 +237,7 @@ textarea {
 .hero-decor {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -265,13 +266,14 @@ textarea {
   animation: twinkle 4s ease-in-out infinite;
 }
 
-.sparkle-1 { top: 14%; left: 45%; }
-.sparkle-2 { bottom: 16%; left: 10%; animation-delay: -1.5s; }
-.sparkle-3 { top: 20%; right: 8%; animation-delay: -2.4s; }
-.sparkle-4 { bottom: 14%; right: 44%; animation-delay: -0.8s; }
+.sparkle-1 { top: 8%; left: 3%; }
+.sparkle-2 { bottom: 10%; left: 3%; animation-delay: -1.5s; }
+.sparkle-3 { top: 8%; right: 3%; animation-delay: -2.4s; }
+.sparkle-4 { bottom: 10%; right: 3%; animation-delay: -0.8s; }
 
 .hero-grid {
   position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
@@ -1219,11 +1221,11 @@ textarea {
   50% { transform: scale(1.2) rotate(10deg); opacity: 1; }
 }
 
-/* Floating Back-to-top Button */
+/* Floating Music & Back-to-top Buttons */
+.floating-music-btn,
 .floating-top-btn {
   position: fixed;
   right: 18px;
-  bottom: calc(18px + env(safe-area-inset-bottom));
   z-index: 90;
   width: 46px;
   height: 46px;
@@ -1238,16 +1240,41 @@ textarea {
   display: grid;
   place-items: center;
   backdrop-filter: blur(8px);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
 }
 
+.floating-music-btn {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+}
+
+.floating-top-btn {
+  bottom: calc(18px + env(safe-area-inset-bottom));
+}
+
+.floating-music-btn:hover,
 .floating-top-btn:hover {
   background: var(--bg-blush);
   transform: translateY(-3px);
 }
 
+.floating-music-btn.is-playing {
+  background: linear-gradient(135deg, #fdecef, #fff4dc);
+  border-color: var(--accent-rose);
+  animation: musicPulse 1.8s ease-in-out infinite;
+}
+
+.floating-music-btn.is-muted {
+  opacity: 0.72;
+  color: var(--text-muted);
+}
+
 .floating-top-btn[hidden] {
   display: none;
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 8px 20px rgba(229, 127, 132, 0.25); transform: scale(1); }
+  50% { box-shadow: 0 10px 26px rgba(229, 127, 132, 0.48); transform: scale(1.06); }
 }
 
 /* Responsive */
@@ -1290,6 +1317,14 @@ textarea {
 
   .gallery-masonry {
     column-count: 2;
+  }
+
+  .sparkle {
+    display: none;
+  }
+
+  .float-shape {
+    opacity: 0.45;
   }
 }
 
