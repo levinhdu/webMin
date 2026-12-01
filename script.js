@@ -221,15 +221,23 @@
     return String(num).padStart(2, '0');
   }
 
+  function setCountdownValue(el, val) {
+    if (!el || el.textContent === val) return;
+    el.textContent = val;
+    el.classList.remove('is-tick');
+    void el.offsetWidth;
+    el.classList.add('is-tick');
+  }
+
   function updateCountdown() {
     if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
     const diff = targetTime - Date.now();
 
     if (diff <= 0) {
-      daysEl.textContent = '00';
-      hoursEl.textContent = '00';
-      minutesEl.textContent = '00';
-      secondsEl.textContent = '00';
+      setCountdownValue(daysEl, '00');
+      setCountdownValue(hoursEl, '00');
+      setCountdownValue(minutesEl, '00');
+      setCountdownValue(secondsEl, '00');
       if (doneBanner) doneBanner.hidden = false;
       return;
     }
@@ -240,10 +248,10 @@
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
-    daysEl.textContent = pad(days);
-    hoursEl.textContent = pad(hours);
-    minutesEl.textContent = pad(minutes);
-    secondsEl.textContent = pad(seconds);
+    setCountdownValue(daysEl, pad(days));
+    setCountdownValue(hoursEl, pad(hours));
+    setCountdownValue(minutesEl, pad(minutes));
+    setCountdownValue(secondsEl, pad(seconds));
   }
 
   updateCountdown();
@@ -326,9 +334,17 @@
         b.setAttribute('aria-selected', String(selected));
       });
 
+      let visibleOrder = 0;
       photoCards.forEach((card) => {
         const match = currentCategory === 'all' || card.dataset.category === currentCategory;
         card.classList.toggle('is-hidden', !match);
+        card.classList.remove('is-filtering-in');
+        if (match) {
+          card.style.animationDelay = `${Math.min(visibleOrder * 45, 240)}ms`;
+          void card.offsetWidth;
+          card.classList.add('is-filtering-in');
+          visibleOrder += 1;
+        }
       });
 
       refreshVisibleTriggers();
@@ -499,13 +515,13 @@
     });
   }
 
-  function renderWishes(wishes) {
+  function renderWishes(wishes, highlightFirst = false) {
     if (!wishesListEl) return;
     wishesListEl.innerHTML = '';
 
-    wishes.forEach((wish) => {
+    wishes.forEach((wish, index) => {
       const article = document.createElement('article');
-      article.className = 'wish-item';
+      article.className = highlightFirst && index === 0 ? 'wish-item is-new' : 'wish-item';
 
       const head = document.createElement('div');
       head.className = 'wish-item-head';
@@ -625,7 +641,7 @@
         const localWish = { ...payload, timestamp: formatLocalTimestamp() };
         wishesState = [localWish, ...wishesState];
         saveWishes(wishesState);
-        renderWishes(wishesState);
+        renderWishes(wishesState, true);
         wishForm.reset();
         if (wishStatus) {
           wishStatus.textContent = 'Cảm ơn bạn đã gửi lời chúc thật ngọt ngào đến bé Min! 💖';
@@ -654,7 +670,7 @@
         const savedWish = data.wish || { ...payload, timestamp: formatLocalTimestamp() };
         wishesState = [savedWish, ...wishesState];
         saveWishes(wishesState);
-        renderWishes(wishesState);
+        renderWishes(wishesState, true);
         wishForm.reset();
         if (wishStatus) {
           wishStatus.textContent = 'Đã gửi và lưu lời chúc vào Excel Online! 💖';
@@ -665,7 +681,7 @@
         const fallbackWish = { ...payload, timestamp: formatLocalTimestamp() };
         wishesState = [fallbackWish, ...wishesState];
         saveWishes(wishesState);
-        renderWishes(wishesState);
+        renderWishes(wishesState, true);
         wishForm.reset();
         if (wishStatus) {
           wishStatus.textContent = 'Không kết nối được Excel Online lúc này — đã lưu lời chúc tạm trên máy của bạn!';
@@ -681,8 +697,33 @@
   }
 
   /* =========================================================
-     7. Scroll Reveal Animation & Scroll To Top
+     7. Scroll Reveal Animation, Ambient Petals & Scroll To Top
      ========================================================= */
+  document.querySelectorAll('.countdown-card, .milestone-card, .photo-card').forEach((card, idx) => {
+    card.style.setProperty('--reveal-delay', `${(idx % 4) * 70}ms`);
+  });
+
+  if (!prefersReducedMotion) {
+    const ambientLayer = document.createElement('div');
+    ambientLayer.className = 'ambient-layer';
+    ambientLayer.setAttribute('aria-hidden', 'true');
+    const icons = ['🌸', '✨', '💛', '🤍', '🌸', '✨', '💛', '🎀'];
+    const edgeLefts = ['2%', '5%', '3%', '6%', '93%', '96%', '92%', '95%'];
+
+    icons.forEach((icon, i) => {
+      const span = document.createElement('span');
+      span.className = 'ambient-item';
+      span.textContent = icon;
+      span.style.left = edgeLefts[i];
+      span.style.fontSize = `${13 + (i % 3) * 3}px`;
+      span.style.animationDuration = `${13 + (i % 4) * 2.5}s`;
+      span.style.animationDelay = `${-i * 2.1}s`;
+      ambientLayer.appendChild(span);
+    });
+
+    document.body.prepend(ambientLayer);
+  }
+
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -729,8 +770,11 @@
   let audioCtx = null;
   let isMusicPlaying = false;
   let userMuted = false;
+  let iosUnlocked = false;
+  let wasPlayingBeforeHide = false;
   let melodyTimer = null;
   let activeNodes = [];
+  let unlockBound = false;
 
   const NOTE_FREQ = {
     C4: 261.63,
@@ -788,6 +832,28 @@
       : 'Đã tắt nhạc (bấm để mở Happy Birthday)';
   }
 
+  function ensureAudioContext() {
+    if (!AudioCtx) return null;
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+    }
+    return audioCtx;
+  }
+
+  function unlockIosAudio(ctx) {
+    if (iosUnlocked || !ctx) return;
+    try {
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(0);
+      iosUnlocked = true;
+    } catch {
+      // Ignore if context is not ready yet
+    }
+  }
+
   function clearScheduledAudio() {
     if (melodyTimer) {
       clearTimeout(melodyTimer);
@@ -842,7 +908,7 @@
   }
 
   function scheduleMelodyLoop() {
-    if (!isMusicPlaying || !audioCtx) return;
+    if (!isMusicPlaying || !audioCtx || audioCtx.state !== 'running') return;
 
     const beatSec = 0.46;
     let cursor = audioCtx.currentTime + 0.06;
@@ -859,33 +925,17 @@
     const totalMs = (cursor - audioCtx.currentTime + 0.35) * 1000;
     melodyTimer = setTimeout(() => {
       activeNodes = [];
-      if (isMusicPlaying) {
+      if (isMusicPlaying && audioCtx && audioCtx.state === 'running') {
         scheduleMelodyLoop();
       }
     }, totalMs);
   }
 
-  async function startMusic() {
-    if (!AudioCtx) return false;
-    if (!audioCtx) {
-      audioCtx = new AudioCtx();
-    }
-    if (audioCtx.state === 'suspended') {
-      try {
-        await audioCtx.resume();
-      } catch {
-        return false;
-      }
-    }
-    if (audioCtx.state !== 'running') {
-      return false;
-    }
-    if (!isMusicPlaying) {
-      isMusicPlaying = true;
-      updateMusicButtonUI();
-      scheduleMelodyLoop();
-    }
-    return true;
+  function startMelodyPlayback() {
+    if (isMusicPlaying || userMuted || !audioCtx || audioCtx.state !== 'running') return;
+    isMusicPlaying = true;
+    updateMusicButtonUI();
+    scheduleMelodyLoop();
   }
 
   function stopMusic() {
@@ -894,44 +944,125 @@
     updateMusicButtonUI();
   }
 
+  const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+  function removeUnlockListeners(handler) {
+    unlockEvents.forEach((evt) => document.removeEventListener(evt, handler));
+    unlockBound = false;
+  }
+
+  function unlockAndStartMusic() {
+    const ctx = ensureAudioContext();
+    if (!ctx || userMuted) return;
+
+    unlockIosAudio(ctx);
+
+    if (ctx.state === 'running') {
+      startMelodyPlayback();
+      return;
+    }
+
+    try {
+      const resumePromise = ctx.resume();
+      if (resumePromise && typeof resumePromise.then === 'function') {
+        resumePromise
+          .then(() => {
+            if (!userMuted && ctx.state === 'running') {
+              startMelodyPlayback();
+            }
+          })
+          .catch(() => {});
+      }
+    } catch {
+      // Ignore resume error; next gesture will retry
+    }
+  }
+
   function bindUnlockInteraction() {
-    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
-    const handleUnlock = async () => {
-      if (userMuted) {
-        unlockEvents.forEach((evt) => document.removeEventListener(evt, handleUnlock));
+    if (unlockBound || userMuted) return;
+    unlockBound = true;
+
+    const handleUnlock = (e) => {
+      if (musicToggleBtn && e.target instanceof Node && musicToggleBtn.contains(e.target)) {
         return;
       }
-      const started = await startMusic();
-      if (started) {
-        unlockEvents.forEach((evt) => document.removeEventListener(evt, handleUnlock));
+      if (userMuted) {
+        removeUnlockListeners(handleUnlock);
+        return;
+      }
+      unlockAndStartMusic();
+      if (audioCtx && audioCtx.state === 'running') {
+        removeUnlockListeners(handleUnlock);
       }
     };
+
     unlockEvents.forEach((evt) => {
       document.addEventListener(evt, handleUnlock, { passive: true });
     });
   }
 
-  async function tryAutoplayMusic() {
+  function tryAutoplayMusic() {
     updateMusicButtonUI();
-    if (!AudioCtx) return;
-    const started = await startMusic();
-    if (!started) {
-      bindUnlockInteraction();
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+
+    if (ctx.state === 'running') {
+      startMelodyPlayback();
+      return;
+    }
+
+    // Luôn gắn lắng nghe chạm đầu tiên ngay lập tức, không await resume()
+    bindUnlockInteraction();
+
+    try {
+      const resumePromise = ctx.resume();
+      if (resumePromise && typeof resumePromise.then === 'function') {
+        resumePromise
+          .then(() => {
+            if (!userMuted && ctx.state === 'running') {
+              startMelodyPlayback();
+            }
+          })
+          .catch(() => {});
+      }
+    } catch {
+      // Ignore; waiting for user interaction
     }
   }
 
   if (musicToggleBtn) {
-    musicToggleBtn.addEventListener('click', async (e) => {
+    musicToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (isMusicPlaying) {
         userMuted = true;
+        wasPlayingBeforeHide = false;
         stopMusic();
       } else {
         userMuted = false;
-        await startMusic();
+        unlockAndStartMusic();
       }
     });
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!audioCtx) return;
+    if (document.hidden) {
+      if (isMusicPlaying) {
+        wasPlayingBeforeHide = true;
+        clearScheduledAudio();
+        isMusicPlaying = false;
+        updateMusicButtonUI();
+        try {
+          audioCtx.suspend();
+        } catch {
+          // Ignore suspend error
+        }
+      }
+    } else if (wasPlayingBeforeHide && !userMuted) {
+      wasPlayingBeforeHide = false;
+      unlockAndStartMusic();
+    }
+  });
 
   tryAutoplayMusic();
 })();

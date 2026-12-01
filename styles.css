@@ -169,6 +169,8 @@ textarea {
 
 /* Buttons */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -179,11 +181,15 @@ textarea {
   font-size: 0.98rem;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-sm {
@@ -199,6 +205,19 @@ textarea {
   background: linear-gradient(135deg, var(--accent-rose), #efa095);
   color: #ffffff;
   box-shadow: 0 10px 20px rgba(229, 127, 132, 0.28);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-22deg);
+  animation: btnSheen 4.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .btn-primary:hover {
@@ -369,6 +388,18 @@ textarea {
   padding-bottom: 1.5rem;
 }
 
+.hero-content > * {
+  opacity: 0;
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.19s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.26s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.32s; }
+.hero-content > *:nth-child(6) { animation-delay: 0.38s; }
+
 .arch-frame {
   position: relative;
   width: min(390px, 90%);
@@ -378,6 +409,7 @@ textarea {
   border-radius: 210px 210px 32px 32px;
   box-shadow: var(--shadow-soft);
   border: 2px solid #f5e2d3;
+  animation: softFloat 6.5s ease-in-out infinite;
 }
 
 .arch-frame img {
@@ -401,6 +433,7 @@ textarea {
   font-size: 0.95rem;
   box-shadow: 0 8px 18px rgba(226, 168, 107, 0.35);
   transform: rotate(6deg);
+  animation: badgeSwing 4s ease-in-out infinite;
 }
 
 .mini-polaroid {
@@ -415,10 +448,12 @@ textarea {
   box-shadow: var(--shadow-soft);
   transform: rotate(-6deg);
   transition: transform 0.25s ease;
+  animation: polaroidSway 5.5s ease-in-out infinite;
 }
 
 .mini-polaroid:hover {
-  transform: rotate(-2deg) scale(1.03);
+  animation-play-state: paused;
+  transform: rotate(-2deg) scale(1.04);
 }
 
 .mini-polaroid img {
@@ -489,6 +524,12 @@ textarea {
   text-align: center;
   box-shadow: var(--shadow-card);
   border: 2px solid rgba(255, 255, 255, 0.8);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.countdown-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
 }
 
 .card-peach { background: linear-gradient(160deg, #fff1ea, #fde1d9); }
@@ -503,6 +544,10 @@ textarea {
   font-weight: 800;
   line-height: 1.05;
   color: var(--text-main);
+}
+
+.countdown-num.is-tick {
+  animation: tickPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .countdown-label {
@@ -554,6 +599,12 @@ textarea {
   border: 1.5px solid var(--border-soft);
   box-shadow: var(--shadow-card);
   transform: rotate(-1.5deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.polaroid-large:hover {
+  transform: rotate(0deg) scale(1.015);
+  box-shadow: var(--shadow-soft);
 }
 
 .polaroid-large img {
@@ -627,6 +678,13 @@ textarea {
   border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid var(--border-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.invite-info-list li:hover {
+  transform: translateX(4px);
+  border-color: #f3c8cd;
+  box-shadow: 0 8px 18px rgba(125, 99, 82, 0.06);
 }
 
 .invite-icon {
@@ -741,7 +799,13 @@ textarea {
 }
 
 .milestone-emoji {
+  display: inline-block;
   font-size: 1.55rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.milestone-card:hover .milestone-emoji {
+  transform: scale(1.22) rotate(-8deg);
 }
 
 .milestone-card h3 {
@@ -819,6 +883,10 @@ textarea {
 
 .photo-card.is-hidden {
   display: none;
+}
+
+.photo-card.is-filtering-in {
+  animation: heroFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .photo-trigger {
@@ -1033,6 +1101,17 @@ textarea {
   border-radius: var(--radius-sm);
   background: #fffaf4;
   border: 1.5px solid #f3e4d6;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(125, 99, 82, 0.06);
+}
+
+.wish-item.is-new {
+  animation: wishPopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  border-color: #f3c4cb;
 }
 
 .wish-item-head {
@@ -1199,16 +1278,103 @@ textarea {
   right: 18px;
 }
 
+.lightbox:not([hidden]) .lightbox-stage {
+  animation: lightboxPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Ambient Edge Petals */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-item {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  animation: petalRise linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes badgeSwing {
+  0%, 100% { transform: rotate(6deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-4px); }
+}
+
+@keyframes polaroidSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(-3.5deg) translateY(-4px); }
+}
+
+@keyframes btnSheen {
+  0%, 72% { left: -75%; }
+  100% { left: 135%; }
+}
+
+@keyframes tickPop {
+  0% { transform: scale(0.86); opacity: 0.65; }
+  65% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes lightboxPop {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wishPopIn {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes petalRise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.28;
+  }
+  85% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(18px, -110vh, 0) rotate(220deg);
+    opacity: 0;
+  }
 }
 
 @keyframes floatSlow {
@@ -1494,8 +1660,20 @@ textarea {
     scroll-behavior: auto;
   }
   .float-shape,
-  .sparkle {
+  .sparkle,
+  .arch-frame,
+  .badge-turns-one,
+  .mini-polaroid,
+  .btn-primary::after,
+  .floating-music-btn.is-playing {
     animation: none;
+  }
+  .hero-content > * {
+    opacity: 1;
+    animation: none;
+  }
+  .ambient-layer {
+    display: none;
   }
   .reveal {
     opacity: 1;
