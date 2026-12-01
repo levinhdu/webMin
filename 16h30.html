@@ -62,6 +62,7 @@
         <a href="#countdown" class="nav-link">Đếm Ngược</a>
         <a href="#invitation" class="nav-link">Thiệp Mời</a>
         <a href="#about" class="nav-link">Bé Min</a>
+        <a href="#slideshow" class="nav-link">Slideshow</a>
         <a href="#gallery" class="nav-link">Album Ảnh</a>
         <a href="#wishes" class="nav-link">Lời Chúc</a>
         <button type="button" class="btn btn-confetti btn-sm js-confetti-btn">
@@ -333,6 +334,92 @@
       </div>
     </section>
 
+    <!-- Slideshow Section -->
+    <section class="section slideshow-section" id="slideshow">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Khoảnh Khắc Lung Linh</span>
+          <h2 class="section-title">Slideshow Kỷ Niệm Bé Min</h2>
+          <p class="section-desc">
+            Thêm nhiều khoảnh khắc đáng yêu của bé Uyên Linh và gia đình nhỏ
+          </p>
+        </div>
+
+        <div class="slideshow-card reveal" id="slideshow-card">
+          <div class="slideshow-stage" id="slideshow-stage">
+            <figure class="slide-item is-active" data-tag="Gia Đình" data-caption="Gia đình nhỏ hạnh phúc trong tà áo dài xanh pastel">
+              <img src="assets/slideshow/HAT_0258.jpg" alt="Gia đình nhỏ hạnh phúc trong tà áo dài xanh pastel" width="933" height="1400" loading="eager" />
+            </figure>
+            <figure class="slide-item" data-tag="Gia Đình" data-caption="Ánh mắt yêu thương của ba mẹ dành cho bé Min">
+              <img src="assets/slideshow/HAT_0201.jpg" alt="Ánh mắt yêu thương của ba mẹ dành cho bé Min" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Gia Đình" data-caption="Ba mẹ dắt tay bé Uyên Linh tập những bước đi đầu đời">
+              <img src="assets/slideshow/HAT_0232.jpg" alt="Ba mẹ dắt tay bé Uyên Linh tập những bước đi đầu đời" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Gia Đình" data-caption="Khoảnh khắc bình yên trên vòng tay ba mẹ">
+              <img src="assets/slideshow/HAT_0286.jpg" alt="Khoảnh khắc bình yên trên vòng tay ba mẹ" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Kem Bơ" data-caption="Bé Min dang tay reo vui mừng sinh nhật đầu tiên">
+              <img src="assets/slideshow/HAT_0015.jpg" alt="Bé Min dang tay reo vui mừng sinh nhật đầu tiên" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Kem Bơ" data-caption="Công chúa nhỏ giơ hai tay thật dễ thương">
+              <img src="assets/slideshow/HAT_0073.jpg" alt="Công chúa nhỏ giơ hai tay thật dễ thương" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Kem Bơ" data-caption="Nụ cười rạng rỡ ngập tràn tiếng cười của Min">
+              <img src="assets/slideshow/HAT_0105.jpg" alt="Nụ cười rạng rỡ ngập tràn tiếng cười của Min" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Kem Bơ" data-caption="Hào hứng chia bánh sinh nhật cùng cô chú nè!">
+              <img src="assets/slideshow/HAT_0133.jpg" alt="Hào hứng chia bánh sinh nhật cùng cô chú nè!" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Kem Bơ" data-caption="Đứng cạnh chiếc bánh kem 3 tầng thật oách">
+              <img src="assets/slideshow/HAT_0164.jpg" alt="Đứng cạnh chiếc bánh kem 3 tầng thật oách" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Đầm Sen" data-caption="Cô bé Min cầm đài sen xanh giữa đầm sen trắng">
+              <img src="assets/slideshow/HAT_9892.jpg" alt="Cô bé Min cầm đài sen xanh giữa đầm sen trắng" width="1400" height="933" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Đầm Sen" data-caption="Thuyền nhỏ chở bé Min dưới ánh trăng rằm">
+              <img src="assets/slideshow/HAT_9924.jpg" alt="Thuyền nhỏ chở bé Min dưới ánh trăng rằm" width="933" height="1400" loading="lazy" />
+            </figure>
+            <figure class="slide-item" data-tag="Đầm Sen" data-caption="Gương mặt bụ bẫm cười khoe răng sữa siêu cưng">
+              <img src="assets/slideshow/HAT_9955.jpg" alt="Gương mặt bụ bẫm cười khoe răng sữa siêu cưng" width="933" height="1400" loading="lazy" />
+            </figure>
+
+            <span class="slideshow-badge" id="slideshow-badge">Gia Đình</span>
+            <span class="slideshow-counter" id="slideshow-counter">1 / 12</span>
+
+            <button type="button" class="slideshow-nav slideshow-prev" id="slide-prev" aria-label="Ảnh trước trong slideshow">‹</button>
+            <button type="button" class="slideshow-nav slideshow-next" id="slide-next" aria-label="Ảnh tiếp theo trong slideshow">›</button>
+          </div>
+
+          <div class="slideshow-progress" aria-hidden="true">
+            <span class="slideshow-progress-bar" id="slideshow-progress"></span>
+          </div>
+
+          <div class="slideshow-bar">
+            <p class="slideshow-caption" id="slideshow-caption">Gia đình nhỏ hạnh phúc trong tà áo dài xanh pastel</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="slide-play-toggle" aria-pressed="true">
+              ⏸ Tạm dừng
+            </button>
+          </div>
+
+          <div class="slideshow-thumbs" id="slideshow-thumbs" role="tablist" aria-label="Chọn ảnh trong slideshow">
+            <button type="button" class="slide-thumb is-active" data-index="0" aria-label="Ảnh 1"><img src="assets/slideshow/HAT_0258.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="1" aria-label="Ảnh 2"><img src="assets/slideshow/HAT_0201.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="2" aria-label="Ảnh 3"><img src="assets/slideshow/HAT_0232.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="3" aria-label="Ảnh 4"><img src="assets/slideshow/HAT_0286.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="4" aria-label="Ảnh 5"><img src="assets/slideshow/HAT_0015.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="5" aria-label="Ảnh 6"><img src="assets/slideshow/HAT_0073.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="6" aria-label="Ảnh 7"><img src="assets/slideshow/HAT_0105.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="7" aria-label="Ảnh 8"><img src="assets/slideshow/HAT_0133.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="8" aria-label="Ảnh 9"><img src="assets/slideshow/HAT_0164.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="9" aria-label="Ảnh 10"><img src="assets/slideshow/HAT_9892.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="10" aria-label="Ảnh 11"><img src="assets/slideshow/HAT_9924.jpg" alt="" loading="lazy" /></button>
+            <button type="button" class="slide-thumb" data-index="11" aria-label="Ảnh 12"><img src="assets/slideshow/HAT_9955.jpg" alt="" loading="lazy" /></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Photo Gallery Section -->
     <section class="section gallery-section" id="gallery">
       <div class="container">
@@ -344,15 +431,34 @@
           </p>
         </div>
 
+        <div class="video-showcase reveal">
+          <h3 class="video-showcase-title">🎬 Video Kỷ Niệm Bé Min</h3>
+          <p class="video-showcase-desc">Cùng xem khoảnh khắc siêu đáng yêu của bé Uyên Linh nhé!</p>
+          <video
+            class="baby-video"
+            id="baby-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/photos/1796140757314_1794579760955231423_774114776175462374_81eaab161234a134a327f9f9192a6c26.jpg"
+          >
+            <source src="assets/photos/1796140751291_1794579760955231423_774114776175462374.mp4" type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ phát video.
+          </video>
+        </div>
+
         <div class="gallery-filters reveal" role="tablist" aria-label="Lọc album ảnh theo chủ đề">
           <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
-            Tất cả (11)
+            Tất cả (23)
           </button>
           <button type="button" class="filter-btn" data-filter="cream" role="tab" aria-selected="false">
             Công Chúa Kem Bơ (4)
           </button>
           <button type="button" class="filter-btn" data-filter="lotus" role="tab" aria-selected="false">
             Cô Bé Đầm Sen (7)
+          </button>
+          <button type="button" class="filter-btn" data-filter="growing" role="tab" aria-selected="false">
+            Hành Trình Lớn Khôn (12)
           </button>
         </div>
 
@@ -463,6 +569,126 @@
               <figcaption>
                 <span class="photo-tag tag-lotus">Đầm Sen</span>
                 <p>Khoe mấy chiếc răng sữa đầu tiên</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Những ngày đầu đời bé Min nằm ấm áp trong khăn vàng">
+              <img src="assets/photos/1796140749910_1794579760955231423_774114776175462374_2733192311f65d14b4fd5bd2cdfdafae.jpg" alt="Bé Min lúc sơ sinh quấn khăn vàng đội mũ hồng trắng" width="1536" height="2048" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Những ngày đầu tiên bé Min chào đời</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Đôi má phính và bao tay gấu nhỏ xinh của bé Min">
+              <img src="assets/photos/1796140751010_1794579760955231423_774114776175462374_9bb6cf6dee7a03bdfb70d43226607005.jpg" alt="Bé Min mặc áo hồng và đeo bao tay gấu nhỏ" width="1536" height="2048" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Chào thế giới bằng đôi má bánh bao</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Bé Min nằm ngoan trên chiếc nệm hoa hồng nhỏ">
+              <img src="assets/photos/1796140751683_1794579760955231423_774114776175462374_fdc9878bd931f15bae68253879f3ae42.jpg" alt="Bé Min nằm nhìn lên ngoan ngoãn trong áo hồng" width="1920" height="2560" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Ánh mắt tròn xoe ngơ ngác đáng yêu</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Hai nắm tay nhỏ xíu đầy quyết tâm của bé Min">
+              <img src="assets/photos/1796140752435_1794579760955231423_774114776175462374_1a2faf9a4484db5ecd56ce442419da5f.jpg" alt="Bé Min đội mũ len trắng giơ hai tay nhỏ" width="1536" height="2048" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Cố lên nào công chúa nhỏ ơi!</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Công chúa bé đội mũ bèo trắng siêu ngọt ngào">
+              <img src="assets/photos/1796140753478_1794579760955231423_774114776175462374_6ad39594c80659684f855b3200529ba5.jpg" alt="Bé Min đội mũ ren bèo trắng buộc dây" width="1152" height="2047" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Nàng thơ nhỏ với chiếc mũ bèo trắng</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Ánh mắt long lanh ngước nhìn ba mẹ cực cưng">
+              <img src="assets/photos/1796140754253_1794579760955231423_774114776175462374_bcb81e967c322add96cbbf33c280a6b8.jpg" alt="Cận cảnh bé Min đội mũ len trắng nhìn lên" width="1152" height="2048" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Đôi mắt biết nói của bé Min</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Bé Min nằm chơi cùng bạn thỏ bông và gối sâu đáng yêu">
+              <img src="assets/photos/1796140754760_1794579760955231423_774114776175462374_66dfb29b618471441bac75fe917b91b5.jpg" alt="Bé Min nằm ôm thỏ bông và gối sâu nhiều màu" width="1440" height="2560" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Ngủ ngoan bên bạn thỏ tai dài</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Thế giới đồ chơi rực rỡ sắc màu xung quanh bé Min">
+              <img src="assets/photos/1796140755360_1794579760955231423_774114776175462374_a244f906cd92b8be43c74788daebbd51.jpg" alt="Bé Min nằm giữa vòng tròn thú bông và đồ chơi" width="1758" height="2560" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Bữa tiệc đồ chơi sắc màu của Min</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Khoảnh khắc bé Min tập lẫy ngẩng đầu thật giỏi">
+              <img src="assets/photos/1796140756082_1794579760955231423_774114776175462374_7e349677504b370924bb5e01bd636050.jpg" alt="Bé Min tập lẫy ngẩng đầu nhìn thẳng camera" width="1536" height="2048" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Ngày con tập lẫy thật cứng cáp</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Nụ cười tươi rói trong chiếc váy xanh thêu hoa xinh">
+              <img src="assets/photos/1796140757314_1794579760955231423_774114776175462374_81eaab161234a134a327f9f9192a6c26.jpg" alt="Bé Min mặc váy xanh thêu hoa cười tươi hết cỡ" width="1536" height="2048" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Cười tít mắt khi biết chống tay ngồi</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Khoảnh khắc lém lỉnh đội bỉm làm mũ của cô nàng Min">
+              <img src="assets/photos/1796140758236_1794579760955231423_774114776175462374_8e2591f21e62a1055626fd8b80c9e12b.jpg" alt="Bé Min tinh nghịch đội mũ độc đáo và cười mỉm" width="1920" height="2560" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Chiếc mũ thời trang có một không hai</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="photo-card reveal" data-category="growing">
+            <button type="button" class="photo-trigger" data-caption="Cô dâu nhí Uyên Linh cài khăn voan hoa trắng cực yêu">
+              <img src="assets/photos/1796140759501_1794579760955231423_774114776175462374_ce3cd5816029fa1d2d50a0a87a8ac5be.jpg" alt="Bé Min đội khăn voan hoa trắng mặc đồ hồng" width="1536" height="2048" loading="lazy" />
+              <figcaption>
+                <span class="photo-tag tag-growing">Lớn Khôn</span>
+                <p>Nàng công chúa nhỏ cài voan hoa trắng</p>
               </figcaption>
             </button>
           </figure>

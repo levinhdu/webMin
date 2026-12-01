@@ -1064,5 +1064,188 @@
     }
   });
 
+  const babyVideo = document.getElementById('baby-video');
+  let wasPlayingBeforeVideo = false;
+
+  if (babyVideo) {
+    babyVideo.addEventListener('play', () => {
+      if (isMusicPlaying) {
+        wasPlayingBeforeVideo = true;
+        stopMusic();
+      }
+    });
+
+    const resumeMusicAfterVideo = () => {
+      if (wasPlayingBeforeVideo && !userMuted) {
+        wasPlayingBeforeVideo = false;
+        unlockAndStartMusic();
+      }
+    };
+
+    babyVideo.addEventListener('pause', resumeMusicAfterVideo);
+    babyVideo.addEventListener('ended', resumeMusicAfterVideo);
+  }
+
   tryAutoplayMusic();
+
+  /* =========================================================
+     9. Interactive Photo Slideshow
+     ========================================================= */
+  const slideshowCard = document.getElementById('slideshow-card');
+  const slideshowStage = document.getElementById('slideshow-stage');
+  const slideThumbsWrap = document.getElementById('slideshow-thumbs');
+  const slideItems = Array.from(document.querySelectorAll('.slide-item'));
+  const slideThumbs = Array.from(document.querySelectorAll('.slide-thumb'));
+  const slidePrevBtn = document.getElementById('slide-prev');
+  const slideNextBtn = document.getElementById('slide-next');
+  const slidePlayToggle = document.getElementById('slide-play-toggle');
+  const slideCounterEl = document.getElementById('slideshow-counter');
+  const slideBadgeEl = document.getElementById('slideshow-badge');
+  const slideCaptionEl = document.getElementById('slideshow-caption');
+  const slideProgressEl = document.getElementById('slideshow-progress');
+
+  if (slideItems.length > 0) {
+    const SLIDE_INTERVAL_MS = 4200;
+    let slideIndex = 0;
+    let slideAutoplay = !prefersReducedMotion;
+    let slideHovered = false;
+    let slideTimer = null;
+
+    function updatePlayButton() {
+      if (!slidePlayToggle) return;
+      slidePlayToggle.setAttribute('aria-pressed', String(slideAutoplay));
+      slidePlayToggle.textContent = slideAutoplay ? '⏸ Tạm dừng' : '▶ Tự động chạy';
+    }
+
+    function restartProgressBar() {
+      if (!slideProgressEl) return;
+      slideProgressEl.style.transition = 'none';
+      slideProgressEl.style.width = '0%';
+      void slideProgressEl.offsetWidth;
+      if (slideAutoplay && !slideHovered && !document.hidden) {
+        slideProgressEl.style.transition = `width ${SLIDE_INTERVAL_MS}ms linear`;
+        slideProgressEl.style.width = '100%';
+      }
+    }
+
+    function showSlide(nextIdx) {
+      slideIndex = (nextIdx + slideItems.length) % slideItems.length;
+      const activeSlide = slideItems[slideIndex];
+
+      slideItems.forEach((item, i) => {
+        item.classList.toggle('is-active', i === slideIndex);
+      });
+
+      slideThumbs.forEach((thumb, i) => {
+        const isCurrent = i === slideIndex;
+        thumb.classList.toggle('is-active', isCurrent);
+        if (isCurrent && slideThumbsWrap) {
+          const targetLeft = thumb.offsetLeft - (slideThumbsWrap.clientWidth / 2) + (thumb.clientWidth / 2);
+          slideThumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      });
+
+      if (slideCounterEl) {
+        slideCounterEl.textContent = `${slideIndex + 1} / ${slideItems.length}`;
+      }
+      if (slideBadgeEl && activeSlide) {
+        slideBadgeEl.textContent = activeSlide.dataset.tag || 'Kỷ Niệm';
+      }
+      if (slideCaptionEl && activeSlide) {
+        slideCaptionEl.textContent = activeSlide.dataset.caption || '';
+      }
+
+      restartProgressBar();
+    }
+
+    function stopSlideTimer() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+      if (slideProgressEl) {
+        slideProgressEl.style.transition = 'none';
+        slideProgressEl.style.width = '0%';
+      }
+    }
+
+    function startSlideTimer() {
+      stopSlideTimer();
+      if (!slideAutoplay || slideHovered || document.hidden) return;
+      restartProgressBar();
+      slideTimer = setInterval(() => {
+        showSlide(slideIndex + 1);
+      }, SLIDE_INTERVAL_MS);
+    }
+
+    if (slidePrevBtn) {
+      slidePrevBtn.addEventListener('click', () => {
+        showSlide(slideIndex - 1);
+        startSlideTimer();
+      });
+    }
+
+    if (slideNextBtn) {
+      slideNextBtn.addEventListener('click', () => {
+        showSlide(slideIndex + 1);
+        startSlideTimer();
+      });
+    }
+
+    if (slidePlayToggle) {
+      slidePlayToggle.addEventListener('click', () => {
+        slideAutoplay = !slideAutoplay;
+        updatePlayButton();
+        if (slideAutoplay) {
+          startSlideTimer();
+        } else {
+          stopSlideTimer();
+        }
+      });
+    }
+
+    slideThumbs.forEach((thumb, idx) => {
+      thumb.addEventListener('click', () => {
+        showSlide(idx);
+        startSlideTimer();
+      });
+    });
+
+    if (slideshowCard) {
+      slideshowCard.addEventListener('mouseenter', () => {
+        slideHovered = true;
+        stopSlideTimer();
+      });
+      slideshowCard.addEventListener('mouseleave', () => {
+        slideHovered = false;
+        startSlideTimer();
+      });
+    }
+
+    if (slideshowStage) {
+      let slideTouchX = 0;
+      slideshowStage.addEventListener('touchstart', (e) => {
+        slideTouchX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      slideshowStage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - slideTouchX;
+        if (Math.abs(dx) > 45) {
+          showSlide(dx > 0 ? slideIndex - 1 : slideIndex + 1);
+          startSlideTimer();
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopSlideTimer();
+      } else {
+        startSlideTimer();
+      }
+    });
+
+    updatePlayButton();
+    showSlide(0);
+    startSlideTimer();
+  }
 })();
