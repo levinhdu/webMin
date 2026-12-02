@@ -940,6 +940,11 @@ textarea {
   color: var(--accent-rose-dark);
 }
 
+.tag-family {
+  background: #e8f3fb;
+  color: #2f6c94;
+}
+
 .video-showcase {
   max-width: 460px;
   margin: 0 auto 2.5rem;
